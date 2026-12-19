@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects · Dylan Klatt</title>
+<meta name="description" content="Selected mechanical and product design projects by Dylan Klatt — 3D CAD, CFD simulation, 3D printing, and laser-cut fabrication.">
+<meta property="og:title" content="Projects · Dylan Klatt">
+<meta property="og:description" content="Selected mechanical and product design projects by Dylan Klatt.">
+<meta property="og:url" content="https://dylanklatt.com/projects.html">
+<link rel="icon" type="image/png" href="./photos/favicon.png">
+<link rel="apple-touch-icon" href="./photos/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+
+  /* Minimal Top Identity Header */
+  .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
+  .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
+  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+  @media(max-width:600px){.top-meta{display:none}}
+
+  /* Floating Bottom Pill Dock */
+  .float-dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border:1.5px solid #D1D5DB;box-shadow:0 10px 30px rgba(0,0,0,.10);max-width:calc(100vw - 24px);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .dock-link{padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:#4B5563;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+  .dock-link:hover{color:#111827;background:#F3F4F6}
+  .dock-link.active{background:#111827;color:#FFF;font-weight:600}
+  .dock-div{width:1px;height:20px;background:#E5E7EB;margin:0 4px;flex-shrink:0}
+  .theme-btn{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,transform .15s;padding:0;flex-shrink:0}
+  .theme-btn:hover{background:#F3F4F6;color:#111827}
+  .theme-btn:active{transform:scale(.94)}
+  @media(max-width:520px){
+    .float-dock{bottom:14px;padding:5px 6px;gap:2px}
+    .dock-link{padding:8px 11px;font-size:12.5px}
+  }
+
+  /* Layout & Safe Entrance */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reveal{animation:fadeUp .45s ease-out both}
+  @media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+
+  /* Page Header */
+  .page-head{padding:52px 0 32px;border-bottom:1px solid #EBECEF}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:10px;text-transform:uppercase}
+  .page-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,52px);font-weight:700;color:#111827;margin:0 0 14px;letter-spacing:-0.02em;line-height:1.12}
+  .page-sub{font-size:16.5px;line-height:1.65;color:#4B5563;max-width:640px;margin:0 0 28px}
+
+  /* Filter Bar */
+  .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .filter-tabs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .filter-btn{padding:8px 16px;border-radius:999px;border:1px solid #E5E7EB;background:#FFF;color:#4B5563;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .filter-btn:hover{border-color:#9CA3AF;color:#111827;background:#F9FAFB}
+  .filter-btn.active{background:#111827;color:#FFF;border-color:#111827}
+  .filter-count{font-size:12.5px;font-weight:600;color:#9CA3AF}
+
+  /* Projects Grid (matches index.html + expanded specs) */
+  .proj-sec{padding:36px 0 56px}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:960px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
+  .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:border-color .2s,transform .2s,box-shadow .2s}
+  .proj-card[hidden]{display:none}
+  .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.07)}
+  .proj-media{position:relative;aspect-ratio:16/10;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .proj-media.cad-bg{background:#FFF;padding:14px}
+  .proj-media.paper-bg{background:#FFF}
+  .proj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .proj-media.cad-bg img{object-fit:contain;clip-path:inset(10px 0 0 0)}
+  .proj-media.paper-bg img{object-fit:cover;object-position:top center}
+  .proj-media.abacus-bg img{object-position:center 46%}
+  .proj-card:hover .proj-media img{transform:scale(1.03)}
+
+  .proj-body{padding:22px 24px 22px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:18px}
+  .proj-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .proj-year{font-size:11px;font-weight:700;letter-spacing:.08em;color:#206A94;background:#E8F3FA;padding:3px 10px;border-radius:999px}
+  .proj-cat{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF}
+  .proj-t{font-size:21px;font-weight:700;color:#111827;margin:10px 0 8px;letter-spacing:-.015em;line-height:1.25;transition:color .2s}
+  .proj-card:hover .proj-t{color:#206A94}
+  .proj-d{font-size:14.5px;color:#4B5563;line-height:1.6;margin:0}
+
+  /* Quick Preview Specs inside each card */
+  .proj-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media(max-width:440px){.proj-specs{grid-template-columns:1fr}}
+  .proj-spec{background:#F9FAFB;border:1px solid #EBECEF;border-radius:10px;padding:10px 12px}
+  .proj-spec-k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9CA3AF;margin-bottom:3px}
+  .proj-spec-v{font-size:12.5px;font-weight:600;color:#111827;line-height:1.35}
+
+  .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #F3F4F6;flex-wrap:wrap}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .proj-tag{font-size:11.5px;font-weight:600;color:#4B5563;background:#F9FAFB;border:1px solid #E5E7EB;padding:4px 10px;border-radius:999px}
+  .proj-cta{font-size:13.5px;font-weight:700;color:#111827;white-space:nowrap;transition:transform .2s}
+  .proj-card:hover .proj-cta{transform:translateX(3px)}
+
+  /* Footer + Extra Bottom Padding for Floating Pill Dock */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 96px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:24px}
+  footer a{color:#111827;font-weight:600;text-decoration:none}
+
+  /* Dark Mode Theme */
+  body.dark{background:#0B0F17;color:#F3F4F6}
+  body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
+  body.dark .brand,body.dark .page-title,body.dark .proj-t,body.dark .proj-spec-v,body.dark .proj-cta,body.dark footer a{color:#F9FAFB}
+  body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  body.dark .dock-link{color:#9CA3AF}
+  body.dark .dock-link:hover{color:#F9FAFB;background:#1F2937}
+  body.dark .dock-link.active{background:#F9FAFB;color:#111827}
+  body.dark .dock-div{background:#374151}
+  body.dark .theme-btn{color:#E5E7EB}
+  body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
+  body.dark .page-head,body.dark footer{border-color:#1F2937}
+  body.dark .eyebrow,body.dark .proj-card:hover .proj-t{color:#5BA4CF}
+  body.dark .page-sub,body.dark .proj-d,body.dark footer{color:#9CA3AF}
+  body.dark .filter-btn{background:#111827;border-color:#1F2937;color:#9CA3AF}
+  body.dark .filter-btn:hover{border-color:#6B7280;color:#F9FAFB;background:#161F30}
+  body.dark .filter-btn.active{background:#F9FAFB;color:#111827;border-color:#F9FAFB}
+  body.dark .proj-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
+  body.dark .proj-card:hover{border-color:#6B7280;background:#161F30}
+  body.dark .proj-media{background:#161F30;border-bottom-color:#1F2937}
+  body.dark .proj-media.cad-bg,body.dark .proj-media.paper-bg{background:#FFF}
+  body.dark .proj-year{background:#16283D;color:#5BA4CF}
+  body.dark .proj-spec{background:#161F30;border-color:#263042}
+  body.dark .proj-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
+  body.dark .proj-foot{border-top-color:#1F2937}
+  body.dark footer{background:#0B0F17}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");}catch(e){}</script>
+
+<!-- Minimal Top Identity Strip -->
+<header class="top-bar">
+  <div class="top-bar-in">
+    <a class="brand" href="index.html">Dylan Klatt</a>
+    <span class="top-meta">Projects // Engineering Work</span>
+  </div>
+</header>
+
+<!-- Floating Bottom Pill Dock -->
+<nav class="float-dock" aria-label="Primary navigation">
+  <a class="dock-link" href="index.html">Home</a>
+  <a class="dock-link active" href="projects.html">Projects</a>
+  <a class="dock-link" href="about.html">About</a>
+  <span class="dock-div"></span>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</nav>
+
+<div class="wrap">
+  <header class="page-head reveal">
+    <div class="eyebrow">&mdash; Engineering Portfolio</div>
+    <h1 class="page-title">Projects</h1>
+    <p class="page-sub">Selected design, 3D CAD, simulation, and fabrication work. Each entry starts with a quick overview and includes a full technical deep dive.</p>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">Design</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="research">Research</button>
+      </div>
+      <span class="filter-count" id="filter-count">Showing 3 of 3 projects</span>
+    </div>
+  </header>
+
+  <section class="proj-sec reveal">
+    <div class="proj-grid" id="proj-grid">
+      <a class="proj-card" href="wellhead.html" data-categories="design">
+        <div class="proj-media cad-bg">
+          <img src="./photos/wellhead-full.png" alt="Floodproof Wellhead Extension Onshape assembly">
+        </div>
+        <div class="proj-body">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-year">2026</span>
+              <span class="proj-cat">Design</span>
+            </div>
+            <h2 class="proj-t">Floodproof Wellhead Extension</h2>
+            <p class="proj-d">Low-cost add-on for standard 6.6-inch water well caps that lets wells breathe on dry days and uses a float-check valve to seal out floodwater automatically.</p>
+            <div class="proj-specs">
+              <div class="proj-spec">
+                <div class="proj-spec-k">Validation</div>
+                <div class="proj-spec-v">SolidWorks CFD &middot; 0 m/s leak</div>
+              </div>
+              <div class="proj-spec">
+                <div class="proj-spec-k">My Role</div>
+                <div class="proj-spec-v">Onshape CAD, CFD &amp; Lead</div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-foot">
+            <div class="proj-tags">
+              <span class="proj-tag">Onshape</span>
+              <span class="proj-tag">SolidWorks CFD</span>
+            </div>
+            <span class="proj-cta">Open project &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="germline-governance.html" data-categories="research">
+        <div class="proj-media paper-bg">
+          <img src="./photos/germline-cover.png" alt="First page of Governance of Human Germline Gene Editing research paper">
+        </div>
+        <div class="proj-body">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-year">2026</span>
+              <span class="proj-cat">Research</span>
+            </div>
+            <h2 class="proj-t">Governance of Human Germline Gene Editing</h2>
+            <p class="proj-d">Policy research paper analyzing commercial and consumer pressures on CRISPR-Cas9 gene editing and proposing a dual-track governance framework.</p>
+            <div class="proj-specs">
+              <div class="proj-spec">
+                <div class="proj-spec-k">Format</div>
+                <div class="proj-spec-v">4-Page Research Paper</div>
+              </div>
+              <div class="proj-spec">
+                <div class="proj-spec-k">Focus</div>
+                <div class="proj-spec-v">Bioethics &amp; Policy</div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-foot">
+            <div class="proj-tags">
+              <span class="proj-tag">CRISPR-Cas9</span>
+              <span class="proj-tag">Bioethics</span>
+              <span class="proj-tag">Policy</span>
+            </div>
+            <span class="proj-cta">Open project &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="proj-card" href="abacus.html" data-categories="design">
+        <div class="proj-media abacus-bg">
+          <img src="./photos/abacus-hero.png" alt="Custom 30-Counter Firetruck Abacus in classroom use">
+        </div>
+        <div class="proj-body">
+          <div>
+            <div class="proj-meta">
+              <span class="proj-year">2025</span>
+              <span class="proj-cat">Design</span>
+            </div>
+            <h2 class="proj-t">30-Counter Firetruck Abacus</h2>
+            <p class="proj-d">Ergonomic single-row counting tool with 3D-printed snap-fit firetruck counters and a laser-cut dovetail base, built for a student with learning and fine motor disabilities.</p>
+            <div class="proj-specs">
+              <div class="proj-spec">
+                <div class="proj-spec-k">Iterations</div>
+                <div class="proj-spec-v">5 Counter &amp; 4 Base Revs</div>
+              </div>
+              <div class="proj-spec">
+                <div class="proj-spec-k">My Role</div>
+                <div class="proj-spec-v">Research &amp; Prototyping Lead</div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-foot">
+            <div class="proj-tags">
+              <span class="proj-tag">3D Printing</span>
+              <span class="proj-tag">Laser Cutting</span>
+              <span class="proj-tag">CAD</span>
+            </div>
+            <span class="proj-cta">Open project &rarr;</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="about.html">About Me</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+
+<script>
+  // Safe localStorage helpers
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Project Filter Tabs
+  (function () {
+    const buttons = document.querySelectorAll(".filter-btn[data-filter]");
+    const cards = document.querySelectorAll("#proj-grid .proj-card");
+    const countEl = document.getElementById("filter-count");
+    const total = cards.length;
+
+    function applyFilter(filter) {
+      let shown = 0;
+      cards.forEach(card => {
+        const cats = (card.dataset.categories || "").split(" ");
+        const match = filter === "all" || cats.includes(filter);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+
+      buttons.forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${shown} of ${total} ${total === 1 ? "project" : "projects"}`;
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+  })();
+
+  // Dark Mode Toggle
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    }
+
+    applyTheme(safeGet("dk-theme") === "dark");
+
+    btn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("dark");
+      applyTheme(next);
+      safeSet("dk-theme", next ? "dark" : "light");
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
+    });
+  })();
+</script>
+</body>
+</html>

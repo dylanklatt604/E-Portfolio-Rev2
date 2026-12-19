@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governance of Human Germline Gene Editing · Dylan Klatt</title>
+<meta name="description" content="Policy research paper examining commercial, consumer, and regulatory pressures around CRISPR-Cas9 human germline gene editing and proposing a dual-track governance framework.">
+<link rel="icon" type="image/png" href="./photos/favicon.png">
+<link rel="apple-touch-icon" href="./photos/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#FAFAFA;color:#111827;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+
+  /* Minimal Top Identity Header */
+  .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
+  .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
+  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+  @media(max-width:600px){.top-meta{display:none}}
+
+  /* Floating Bottom Pill Dock */
+  .float-dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border:1.5px solid #D1D5DB;box-shadow:0 10px 30px rgba(0,0,0,.10);max-width:calc(100vw - 24px);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .dock-link{padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:#4B5563;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+  .dock-link:hover{color:#111827;background:#F3F4F6}
+  .dock-link.active{background:#111827;color:#FFF;font-weight:600}
+  .dock-div{width:1px;height:20px;background:#E5E7EB;margin:0 4px;flex-shrink:0}
+  .theme-btn{width:36px;height:36px;border-radius:50%;border:none;background:transparent;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,transform .15s;padding:0;flex-shrink:0}
+  .theme-btn:hover{background:#F3F4F6;color:#111827}
+  .theme-btn:active{transform:scale(.94)}
+  @media(max-width:520px){
+    .float-dock{bottom:14px;padding:5px 6px;gap:2px}
+    .dock-link{padding:8px 11px;font-size:12.5px}
+  }
+
+  /* Layout & Safe Entrance Animation */
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reveal{animation:fadeUp .45s ease-out both}
+  @media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#6B7280;text-decoration:none;margin-top:32px;transition:.2s}
+  .back-link:hover{color:#111827;transform:translateX(-2px)}
+
+  /* Project Header */
+  .proj-head{padding:20px 0 28px;border-bottom:1px solid #E5E7EB}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:10px;text-transform:uppercase}
+  .proj-title{font-family:'Lato',sans-serif;font-size:clamp(30px,4.8vw,46px);font-weight:700;color:#111827;margin:0 0 20px;letter-spacing:-0.02em;line-height:1.15}
+
+  /* Summary / Deep Dive Mode Switcher */
+  .view-switch-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .view-tabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:#F3F4F6;border:1px solid #E5E7EB}
+  .view-tab{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:none;background:transparent;font-family:inherit;font-size:13.5px;font-weight:600;color:#4B5563;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+  .view-tab:hover{color:#111827}
+  .view-tab.active{background:#111827;color:#FFF;box-shadow:0 2px 8px rgba(17,24,39,.16)}
+  .view-hint{font-size:13px;color:#6B7280;margin:0}
+
+  .view-panel{padding-top:32px}
+  .view-panel[hidden]{display:none}
+
+  /* Quick Spec Strip */
+  .spec-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  @media(max-width:680px){.spec-bar{grid-template-columns:repeat(2,1fr)}}
+  .spec-item{background:#FFF;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px}
+  .spec-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#9CA3AF;text-transform:uppercase;margin-bottom:4px}
+  .spec-v{font-size:14px;font-weight:700;color:#111827;line-height:1.35}
+
+  /* Thesis Callout */
+  .hook-callout{background:#FFF;border:1px solid #E5E7EB;border-left:4px solid #206A94;border-radius:14px;padding:20px 24px;margin:0 0 24px;box-shadow:0 4px 16px rgba(0,0,0,.03)}
+  .hook-q{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B7280;margin:0 0 6px}
+  .hook-a{font-size:16px;font-weight:600;color:#111827;line-height:1.6;margin:0}
+
+  /* Summary Highlight Cards */
+  .sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  @media(max-width:740px){.sum-grid{grid-template-columns:1fr}}
+  .sum-card{background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:20px 22px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
+  .sum-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#206A94;margin-bottom:8px}
+  .sum-t{font-size:16px;font-weight:700;color:#111827;margin:0 0 8px}
+  .sum-p{font-size:14px;line-height:1.6;color:#4B5563;margin:0}
+
+  /* Embedded PDF Reader Card */
+  .pdf-card{background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.03)}
+  .pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #EBECEF}
+  .pdf-title-wrap{display:flex;flex-direction:column;gap:2px}
+  .pdf-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+  .pdf-name{font-size:14px;font-weight:700;color:#111827}
+  .pdf-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pdf-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;transition:.2s}
+  .pdf-btn-primary{background:#111827;color:#FFF;border:1px solid #111827}
+  .pdf-btn-primary:hover{background:#374151;border-color:#374151}
+  .pdf-btn-sec{background:#FFF;color:#111827;border:1px solid #D1D5DB}
+  .pdf-btn-sec:hover{border-color:#111827;background:#F9FAFB}
+  .pdf-frame-wrap{background:#F3F4F6;width:100%;height:620px;position:relative}
+  @media(max-width:640px){.pdf-frame-wrap{height:440px}}
+  .pdf-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+
+  /* Deep Dive Sections & Argument Cards */
+  .cs-sec{padding:40px 0;border-bottom:1px solid #E5E7EB}
+  .cs-sec:first-of-type{padding-top:0}
+  .cs-sec:last-of-type{border-bottom:none}
+  .cs-h2{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:0 0 14px;color:#111827}
+  .cs-p{font-size:15.5px;line-height:1.75;color:#374151;margin:0 0 14px}
+  .cs-p:last-child{margin-bottom:0}
+
+  /* Key Metric Pills */
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 4px}
+  @media(max-width:680px){.stat-row{grid-template-columns:1fr}}
+  .stat-box{background:#FFF;border:1px solid #E5E7EB;border-radius:14px;padding:16px 18px}
+  .stat-num{font-family:'Lato',sans-serif;font-size:26px;font-weight:700;color:#206A94;line-height:1.15;margin-bottom:4px}
+  .stat-lbl{font-size:13px;line-height:1.45;color:#4B5563}
+
+  /* Two-Column Argument / Dual-Track Grid */
+  .arg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:680px){.arg-grid{grid-template-columns:1fr}}
+  .arg-card{background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:22px 24px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
+  .arg-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .badge-blue{background:#E8F3FA;color:#206A94}
+  .badge-green{background:#E7F5EC;color:#166534}
+  .arg-t{font-size:17px;font-weight:700;color:#111827;margin:0 0 8px}
+  .arg-p{font-size:14.5px;line-height:1.65;color:#374151;margin:0}
+  .arg-card ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.6;color:#374151}
+
+  /* Footer + Extra Bottom Padding for Floating Pill Dock */
+  footer{border-top:1px solid #E5E7EB;padding:36px 24px 96px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:48px}
+  footer a{color:#111827;font-weight:600;text-decoration:none}
+
+  /* Dark Mode Theme */
+  body.dark{background:#0B0F17;color:#F3F4F6}
+  body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
+  body.dark .brand,body.dark .proj-title,body.dark .cs-h2,body.dark .spec-v,body.dark .sum-t,body.dark .hook-a,body.dark .pdf-name,body.dark .arg-t,body.dark footer a{color:#F9FAFB}
+  body.dark .back-link{color:#9CA3AF}
+  body.dark .back-link:hover{color:#F9FAFB}
+  body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  body.dark .dock-link{color:#9CA3AF}
+  body.dark .dock-link:hover{color:#F9FAFB;background:#1F2937}
+  body.dark .dock-link.active{background:#F9FAFB;color:#111827}
+  body.dark .dock-div{background:#374151}
+  body.dark .theme-btn{color:#E5E7EB}
+  body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
+  body.dark .view-tabs{background:#111827;border-color:#1F2937}
+  body.dark .view-tab{color:#9CA3AF}
+  body.dark .view-tab:hover{color:#F9FAFB}
+  body.dark .view-tab.active{background:#F9FAFB;color:#111827}
+  body.dark .view-hint,body.dark .hook-q,body.dark .stat-lbl,body.dark footer{color:#9CA3AF}
+  body.dark .eyebrow,body.dark .sum-k,body.dark .stat-num{color:#5BA4CF}
+  body.dark .spec-item,body.dark .hook-callout,body.dark .sum-card,body.dark .pdf-card,body.dark .stat-box,body.dark .arg-card{background:#111827;border-color:#1F2937}
+  body.dark .hook-callout{border-left-color:#5BA4CF}
+  body.dark .pdf-head{border-bottom-color:#1F2937}
+  body.dark .pdf-frame-wrap{background:#161F30}
+  body.dark .pdf-btn-primary{background:#F9FAFB;color:#111827;border-color:#F9FAFB}
+  body.dark .pdf-btn-primary:hover{background:#E5E7EB;border-color:#E5E7EB}
+  body.dark .pdf-btn-sec{background:#161F30;color:#F9FAFB;border-color:#374151}
+  body.dark .pdf-btn-sec:hover{border-color:#6B7280;background:#1F2937}
+  body.dark .badge-blue{background:#16283D;color:#5BA4CF}
+  body.dark .badge-green{background:#112A20;color:#6EE7B7}
+  body.dark .cs-p,body.dark .sum-p,body.dark .arg-p,body.dark .arg-card ul{color:#D1D5DB}
+  body.dark .proj-head,body.dark .cs-sec,body.dark footer{border-color:#1F2937}
+  body.dark footer{background:#0B0F17}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("dk-theme")==="dark")document.body.classList.add("dark");}catch(e){}</script>
+
+<!-- Minimal Top Identity Strip -->
+<header class="top-bar">
+  <div class="top-bar-in">
+    <a class="brand" href="index.html">Dylan Klatt</a>
+    <span class="top-meta">Research &amp; Policy // 2026</span>
+  </div>
+</header>
+
+<!-- Floating Bottom Pill Dock -->
+<nav class="float-dock" aria-label="Primary navigation">
+  <a class="dock-link" href="index.html">Home</a>
+  <a class="dock-link active" href="projects.html">Projects</a>
+  <a class="dock-link" href="about.html">About</a>
+  <span class="dock-div"></span>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</nav>
+
+<div class="wrap">
+  <a class="back-link" href="projects.html">&larr; Back to Projects</a>
+
+  <header class="proj-head reveal">
+    <div class="eyebrow">&mdash; 2026 &middot; Research &amp; Policy</div>
+    <h1 class="proj-title">Governance of Human Germline Gene Editing</h1>
+
+    <div class="view-switch-bar" id="view-switcher">
+      <div class="view-tabs" role="tablist" aria-label="Project view mode">
+        <button class="view-tab active" id="tab-summary" type="button" role="tab" aria-selected="true" aria-controls="view-summary" data-view="summary">Summary</button>
+        <button class="view-tab" id="tab-deep-dive" type="button" role="tab" aria-selected="false" aria-controls="view-deep-dive" data-view="deep-dive">Deep Dive</button>
+      </div>
+      <p class="view-hint" id="view-hint">Overview, key findings &amp; full PDF paper</p>
+    </div>
+  </header>
+
+  <!-- DEFAULT VIEW: SUMMARY -->
+  <div class="view-panel" id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+    <div class="hook-callout reveal">
+      <p class="hook-q">Core Thesis</p>
+      <p class="hook-a">Low technical barriers, heavy commercial investment, and consumer demand for genetic enhancement risk pushing CRISPR-Cas9 gene editing into premature human trials. Preventing this requires a dual-track governance approach: immediate national enforcement and sanctions paired with long-term binding international rules and public research registries.</p>
+    </div>
+
+    <div class="spec-bar reveal">
+      <div class="spec-item">
+        <div class="spec-k">Format</div>
+        <div class="spec-v">Research Paper</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Length</div>
+        <div class="spec-v">4 Pages</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Focus</div>
+        <div class="spec-v">Bioethics &amp; Policy</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-k">Citations</div>
+        <div class="spec-v">14 Sources</div>
+      </div>
+    </div>
+
+    <div class="sum-grid reveal">
+      <div class="sum-card">
+        <div class="sum-k">01 // Problem</div>
+        <h2 class="sum-t">Accessible Tech, Weak Oversight</h2>
+        <p class="sum-p">CRISPR-Cas9 lowered the cost of gene editing dramatically&mdash;with basic DIY kits sold online for around $100. Paired with billions in biotech investment and patchy laws, private clinics face strong pressure to attempt unvetted human embryo edits before safety is proven.</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-k">02 // Why Current Rules Fail</div>
+        <h2 class="sum-t">Borders &amp; Hands-Off Markets</h2>
+        <p class="sum-p">Domestic bans break down when patients travel to countries with looser rules. Meanwhile, hands-off market oversight only steps in after harm occurs, and today&rsquo;s international biotech guidelines remain voluntary with no real enforcement.</p>
+      </div>
+      <div class="sum-card">
+        <div class="sum-k">03 // Recommendation</div>
+        <h2 class="sum-t">Dual-Track Governance</h2>
+        <p class="sum-p">Enforce immediate national sanctions&mdash;tying funding, approvals, and professional licenses to compliance (including overseas violations)&mdash;while negotiating binding global treaties and mandatory public registries for all human gene-editing trials.</p>
+      </div>
+    </div>
+
+    <div class="pdf-card reveal">
+      <div class="pdf-head">
+        <div class="pdf-title-wrap">
+          <span class="pdf-k">Full Document</span>
+          <span class="pdf-name">Governance of Human Germline Gene Editing (PDF, 4 pages)</span>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-btn pdf-btn-sec" href="./photos/germline-governance.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
+          <a class="pdf-btn pdf-btn-primary" href="./photos/germline-governance.pdf" download>Download PDF &darr;</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe src="./photos/germline-governance.pdf#view=FitH" title="Governance of Human Germline Gene Editing PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEP DIVE VIEW: KEY ARGUMENTS BREAKDOWN -->
+  <div class="view-panel" id="view-deep-dive" role="tabpanel" aria-labelledby="tab-deep-dive" hidden>
+    <!-- 1. PROBLEM & SIGNIFICANCE -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">1. Problem &amp; Significance</h2>
+      <p class="cs-p">CRISPR-Cas9 (a gene-editing tool adapted from bacterial immune systems) has transformative potential for treating diseases like leukemia and HIV, yet its unusually low barrier to entry makes unauthorized experimentation far easier than with past biotech tools. In 2018, scientist He Jiankui secretly edited the CCR5 gene in two human embryos in Shenzhen, China without regulatory review&mdash;leading to a 2019 conviction for illegal medical practice.</p>
+      <div class="arg-grid">
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Regulatory Loopholes</span>
+          <h3 class="arg-t">Gaps Before the Ban</h3>
+          <p class="arg-p">Without explicit statutory bans on human CRISPR-Cas9 editing in place, He&rsquo;s team ran human germline experiments for extended periods before authorities intervened, accelerated by lower regional cultural and religious resistance to embryo research.</p>
+        </div>
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Permanent Stakes</span>
+          <h3 class="arg-t">Unconsented Hereditary Risks</h3>
+          <p class="arg-p">Germline edits do not stop with one patient: unforeseen failure modes&mdash;such as hereditary disorders or altered immune profiles&mdash;are permanently inherited by future generations who could never consent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MARKET INCENTIVES -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">2. Market Incentives</h2>
+      <p class="cs-p">Rapid capital inflows, falling equipment costs, and aggressive patenting push private biotech firms and fertility clinics to commercialize gene editing faster than open safety standards can mature.</p>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">$11B+</div>
+          <div class="stat-lbl">Capital investment in CRISPR technology exceeded USD $11 billion in 2021, pressuring clinics to become early adopters.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">72% vs. 50%</div>
+          <div class="stat-lbl">Average annual growth in CRISPR patent filings (72%) outpaced open academic research papers (50%) over the past decade.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">~$100</div>
+          <div class="stat-lbl">DIY bacterial CRISPR kits sell online for just over $100, underscoring how sharply technical barriers have fallen.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONSUMER INCENTIVES -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">3. Consumer Incentives</h2>
+      <p class="cs-p">Beyond corporate supply, strong parental demand creates a ready private market for early, unvetted human gene editing.</p>
+      <div class="arg-grid">
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Enhancement Pressure</span>
+          <h3 class="arg-t">From Disease Prevention to Trait Selection</h3>
+          <p class="arg-p">Parents naturally want the best life for their children. Pro-enhancement philosophy frames selecting favorable traits as a parental obligation&mdash;creating urgency that pushes families and clinics to bypass slow, rigorous clinical trials.</p>
+        </div>
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Access Inequality</span>
+          <h3 class="arg-t">Consumer Eugenics &amp; Wealth Gaps</h3>
+          <p class="arg-p">Allowing affluent families to buy early genetic upgrades risks entrenching privilege across generations, reinforced by CRISPR patent disputes that threaten to monopolize access and price out lower-income groups.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CURRENT LEGAL LIMITATIONS -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">4. Current Legal Limitations</h2>
+      <p class="cs-p">Even strict national laws break down when paired with open borders, reactive market oversight, and non-binding international norms.</p>
+      <div class="arg-grid">
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Cross-Border Evasion</span>
+          <h3 class="arg-t">Transnational Reproductive Travel</h3>
+          <p class="arg-p">Evading domestic bans is the leading driver of cross-border reproductive travel in Europe. As long as clinics can operate in countries with weaker rules, isolated national prohibitions become largely unenforceable.</p>
+        </div>
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Reactive Oversight</span>
+          <h3 class="arg-t">Hands-Off Markets &amp; Voluntary Norms</h3>
+          <p class="arg-p">North American hands-off oversight lets markets self-police and only penalizes companies after harm happens&mdash;leaving patients carrying the risk. Meanwhile, current global biotech guidelines are voluntary and lack enforcement mechanisms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RECOMMENDED DUAL-TRACK GOVERNANCE -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">5. Recommended Dual-Track Governance</h2>
+      <p class="cs-p">Because international treaties take years to negotiate, waiting for global consensus leaves dangerous loopholes open today. The paper recommends pairing immediate national action with long-term binding global rules:</p>
+      <div class="arg-grid">
+        <div class="arg-card">
+          <span class="arg-badge badge-green">Track 1 &middot; Immediate Action</span>
+          <h3 class="arg-t">Active National Enforcement &amp; Sanctions</h3>
+          <ul>
+            <li>Replace reactive, hands-off market oversight with active pre-trial compliance checks.</li>
+            <li>Tie research funding, institutional approvals, and professional licenses together to enforce accountability.</li>
+            <li>Apply domestic sanctions&mdash;including loss of funding and revoked credentials&mdash;to professionals pursuing unapproved trials domestically or overseas.</li>
+          </ul>
+        </div>
+        <div class="arg-card">
+          <span class="arg-badge badge-blue">Track 2 &middot; Long-Term Architecture</span>
+          <h3 class="arg-t">Global Registries &amp; Binding Treaties</h3>
+          <ul>
+            <li>Establish a mandatory public global registry logging all human gene-editing research so secret experiments cannot hide behind borders.</li>
+            <li>Move beyond voluntary guidelines toward binding multilateral biotech treaties modeled on public health and nuclear oversight frameworks.</li>
+            <li>Align enforcement across jurisdictions so commercial innovation never outruns safety or public accountability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FULL PDF VIEWER -->
+    <section class="cs-sec reveal">
+      <h2 class="cs-h2">Full Research Paper</h2>
+      <div class="pdf-card">
+        <div class="pdf-head">
+          <div class="pdf-title-wrap">
+            <span class="pdf-k">Embedded PDF &middot; 14 Cited Sources</span>
+            <span class="pdf-name">Governance of Human Germline Gene Editing</span>
+          </div>
+          <div class="pdf-actions">
+            <a class="pdf-btn pdf-btn-sec" href="./photos/germline-governance.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
+            <a class="pdf-btn pdf-btn-primary" href="./photos/germline-governance.pdf" download>Download PDF &darr;</a>
+          </div>
+        </div>
+        <div class="pdf-frame-wrap">
+          <iframe src="./photos/germline-governance.pdf#view=FitH" title="Governance of Human Germline Gene Editing PDF"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="about.html">About Me</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+
+<script>
+  // Safe localStorage helpers
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Summary / Deep Dive View Switcher
+  (function () {
+    const tabs = document.querySelectorAll(".view-tab[data-view]");
+    const summaryPanel = document.getElementById("view-summary");
+    const deepDivePanel = document.getElementById("view-deep-dive");
+    const hint = document.getElementById("view-hint");
+
+    const hints = {
+      summary: "Overview, key findings & full PDF paper",
+      "deep-dive": "Full argument breakdown & embedded PDF"
+    };
+
+    function setView(mode) {
+      const isDeep = mode === "deep-dive";
+      summaryPanel.hidden = isDeep;
+      deepDivePanel.hidden = !isDeep;
+
+      tabs.forEach(tab => {
+        const active = tab.dataset.view === (isDeep ? "deep-dive" : "summary");
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      if (hint) hint.textContent = isDeep ? hints["deep-dive"] : hints.summary;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => setView(tab.dataset.view));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "deep-dive" || window.location.hash === "#deep-dive") {
+      setView("deep-dive");
+    }
+  })();
+
+  // Dark Mode Toggle
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      icon.innerHTML = isDark ? sunSVG : moonSVG;
+    }
+
+    applyTheme(safeGet("dk-theme") === "dark");
+
+    btn.addEventListener("click", () => {
+      const next = !document.body.classList.contains("dark");
+      applyTheme(next);
+      safeSet("dk-theme", next ? "dark" : "light");
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
+    });
+  })();
+</script>
+</body>
+</html>

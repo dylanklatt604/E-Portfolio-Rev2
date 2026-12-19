@@ -42,7 +42,7 @@
   .btn:hover{border-color:#111827;background:#F9FAFB;transform:translateY(-1px)}
 
   /* Layout & Headings */
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:8px;text-transform:uppercase}
   .page-title{font-family:'Lato',sans-serif;font-size:clamp(34px,4.6vw,50px);font-weight:700;color:#111827;margin:0 0 18px;letter-spacing:-0.02em}
   .page-sub{font-family:'Lato',sans-serif;font-size:17.5px;color:#4B5563;line-height:1.6;max-width:660px;margin:0 0 32px}
@@ -52,23 +52,9 @@
   .an{opacity:0;transform:translateY(22px);transition:opacity .65s ease-out,transform .65s ease-out}
   .an.v{opacity:1;transform:none}
 
-  /* Directory + Main Content Split Layout */
-  .dir-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start;padding-top:44px}
-  @media(max-width:940px){.dir-shell{grid-template-columns:1fr;gap:0;padding-top:32px}}
-
-  .dir-aside{position:sticky;top:28px}
-  @media(max-width:940px){.dir-aside{display:none}}
-  .dir-box{background:#FFF;border:1px solid #E5E7EB;border-radius:12px;padding:16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.02)}
-  .dir-title{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#9CA3AF;text-transform:uppercase;padding:0 10px 10px;margin-bottom:6px;border-bottom:1px solid #F3F4F6}
-  .dir-list{display:flex;flex-direction:column;gap:4px}
-  .dir-link{display:block;padding:8px 10px;border-left:2.5px solid transparent;border-radius:0 6px 6px 0;font-size:13px;font-weight:500;color:#6B7280;text-decoration:none;transition:.18s}
-  .dir-link:hover{color:#111827;background:#F9FAFB}
-  .dir-link.active{color:#111827;font-weight:600;background:#F3F4F6;border-left-color:#206A94}
-
-  .dir-main{min-width:0}
-
   /* TOP: Biography Section */
-  .bio-sec{padding-bottom:60px;border-bottom:1px solid #E5E7EB}
+  .bio-sec{padding:48px 0 60px;border-bottom:1px solid #E5E7EB}
+  @media(max-width:640px){.bio-sec{padding-top:32px}}
   .bio-card{background:#FFF;border:1px solid #E5E7EB;border-left:4px solid #206A94;border-radius:18px;padding:32px 36px;box-shadow:0 4px 20px rgba(0,0,0,.03);transition:background .25s ease,border-color .25s ease}
   @media(max-width:640px){.bio-card{padding:24px 20px}}
   .bio-card p{font-size:16px;line-height:1.75;color:#374151;margin:0 0 18px}
@@ -132,14 +118,11 @@
   /* Footer + Extra Bottom Padding for Floating Pill Dock */
   footer{border-top:1px solid #E5E7EB;padding:36px 24px 96px;text-align:center;font-size:13px;color:#6B7280;background:#FFF;margin-top:20px}
   footer a{color:#111827;font-weight:600;text-decoration:none}
-  .footer-visits{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px;border-radius:999px;background:#F9FAFB;border:1px solid #E5E7EB;font-size:12px;font-weight:600;color:#4B5563}
-  .visit-dot{width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0}
-  .footer-visits span#visit-count{color:#111827;font-variant-numeric:tabular-nums}
 
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
   body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
-  body.dark .brand,body.dark .page-title,body.dark .sec-title,body.dark .bio-card p:last-child,body.dark footer a,body.dark .footer-visits span#visit-count{color:#F9FAFB}
+  body.dark .brand,body.dark .page-title,body.dark .sec-title,body.dark .bio-card p:last-child,body.dark footer a{color:#F9FAFB}
   body.dark .eyebrow{color:#5BA4CF}
   body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
   body.dark .dock-link{color:#9CA3AF}
@@ -148,11 +131,6 @@
   body.dark .dock-div{background:#374151}
   body.dark .theme-btn{color:#E5E7EB}
   body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
-  body.dark .dir-box{background:#111827;border-color:#1F2937}
-  body.dark .dir-title{border-bottom-color:#1F2937}
-  body.dark .dir-link{color:#9CA3AF}
-  body.dark .dir-link:hover{color:#F9FAFB;background:#161F30}
-  body.dark .dir-link.active{color:#F9FAFB;background:#1A2234;border-left-color:#5BA4CF}
   body.dark .page-sub,body.dark .story-list li,body.dark footer{color:#9CA3AF}
   body.dark .bio-card,body.dark .world-card,body.dark .btn{background:#111827;border-color:#1F2937;color:#F3F4F6}
   body.dark .bio-card{border-left-color:#5BA4CF}
@@ -163,7 +141,6 @@
   body.dark .media-col img,body.dark .media-col video{border-color:#1F2937;background:#111827}
   body.dark .bio-sec,body.dark .worlds-hero,body.dark .story-sec,body.dark footer{border-color:#1F2937}
   body.dark footer{background:#0B0F17}
-  body.dark .footer-visits{background:#111827;border-color:#1F2937;color:#9CA3AF}
 </style>
 </head>
 <body>
@@ -180,9 +157,8 @@
 <!-- Floating Bottom Pill Dock -->
 <nav class="float-dock" aria-label="Primary navigation">
   <a class="dock-link" href="index.html">Home</a>
+  <a class="dock-link" href="projects.html">Projects</a>
   <a class="dock-link active" href="about.html">About</a>
-  <a class="dock-link" href="wellhead.html">Project Page</a>
-  <a class="dock-link" href="reflection.html">Reflection</a>
   <span class="dock-div"></span>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
     <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -190,24 +166,8 @@
 </nav>
 
 <div class="wrap">
-  <div class="dir-shell">
-    <!-- Sticky Left Directory -->
-    <aside class="dir-aside" aria-label="About page directory">
-      <div class="dir-box">
-        <div class="dir-title">Directory</div>
-        <div class="dir-list">
-          <a class="dir-link active" href="#motivation">01. Why Engineering</a>
-          <a class="dir-link" href="#baseball">02. Baseball</a>
-          <a class="dir-link" href="#flight">03. Flight</a>
-          <a class="dir-link" href="#golf">04. Golf</a>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content Column -->
-    <div class="dir-main">
-      <!-- TOP: BIOGRAPHY -->
-      <section id="motivation" class="bio-sec">
+  <!-- TOP: BIOGRAPHY -->
+  <section id="motivation" class="bio-sec">
         <div class="an">
           <div class="eyebrow">01 // Motivation</div>
           <h1 class="page-title">Why Engineering</h1>
@@ -323,16 +283,10 @@
           </div>
         </div>
       </section>
-    </div>
-  </div>
 </div>
 
 <footer>
-  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="wellhead.html">APSC169 Project</a> &middot; <a href="reflection.html">APSC169 Reflection</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
-  <div class="footer-visits" title="All-time global visits across all visitors">
-    <span class="visit-dot"></span>
-    <span>All-time site visits: <span id="visit-count">...</span></span>
-  </div>
+  <div>Dylan Klatt &middot; <a href="index.html">Home</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="mailto:dylanklatt604@gmail.com">dylanklatt604@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">LinkedIn</a></div>
 </footer>
 
 <script>
@@ -359,67 +313,6 @@
     window.addEventListener("storage", (e) => {
       if (e.key === "dk-theme") applyTheme(e.newValue === "dark");
     });
-  })();
-
-  // Sidebar Directory Scroll-Spy
-  (function () {
-    const sectionIds = ["motivation", "baseball", "flight", "golf"];
-    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-    const dirLinks = sectionIds.map(id => document.querySelector(`.dir-link[href="#${id}"]`));
-
-    function updateDirectory() {
-      const scrollPos = window.scrollY + 180;
-      let currentIdx = 0;
-
-      sections.forEach((sec, idx) => {
-        if (scrollPos >= sec.offsetTop) {
-          currentIdx = idx;
-        }
-      });
-
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 24) {
-        currentIdx = sections.length - 1;
-      }
-
-      dirLinks.forEach((link, idx) => {
-        if (link) link.classList.toggle("active", idx === currentIdx);
-      });
-    }
-
-    window.addEventListener("scroll", updateDirectory, { passive: true });
-    updateDirectory();
-  })();
-
-  // All-Time Global Website Visit Counter
-  (function () {
-    const countEl = document.getElementById("visit-count");
-    if (!countEl) return;
-
-    const NS = "dylanklatt-site-live";
-    const KEY = "visits";
-    const alreadyCounted = localStorage.getItem("dk-global-counted-v2");
-    const url = alreadyCounted
-      ? `https://api.counterapi.dev/v1/${NS}/${KEY}`
-      : `https://api.counterapi.dev/v1/${NS}/${KEY}/up`;
-
-    fetch(url, { mode: "cors", cache: "no-store" })
-      .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(data => {
-        if (data && typeof data.count === "number") {
-          localStorage.setItem("dk-global-counted-v2", "1");
-          localStorage.setItem("dk-cached-visits-v2", String(data.count));
-          countEl.textContent = data.count.toLocaleString();
-        } else {
-          throw new Error("Unexpected JSON");
-        }
-      })
-      .catch(() => {
-        const cached = localStorage.getItem("dk-cached-visits-v2");
-        countEl.textContent = cached ? Number(cached).toLocaleString() : "1";
-      });
   })();
 
   // Scroll Reveal
