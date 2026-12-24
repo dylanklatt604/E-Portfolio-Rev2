@@ -95,13 +95,16 @@
   .tk-btn:active{transform:scale(.94)}
   .marquee{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scrollbar-width:none}
   .marquee::-webkit-scrollbar{display:none}
-  .sk-card{flex:0 0 185px;background:#FFF;border:1.5px solid #EBECEF;border-radius:16px;padding:14px 14px 18px;text-align:center;transition:.2s}
+  .sk-card{flex:0 0 185px;display:flex;flex-direction:column;background:#FFF;border:1.5px solid #EBECEF;border-radius:16px;padding:14px 14px 18px;text-align:center;transition:.2s}
   .sk-card:hover{border-color:#111827;transform:translateY(-2px)}
   .sk-box{height:70px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden}
   .sk-box > img{width:38px;height:38px;object-fit:contain;border-radius:6px}
   .sk-box > img.flag{width:54px;height:36px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
   .sk-box > svg.nav-badge{width:46px;height:46px;border-radius:10px;flex-shrink:0}
   .sk-box > svg.ff-lockup{width:148px;height:48px;flex-shrink:0}
+  .sk-box > svg.comp-icon{width:42px;height:42px;flex-shrink:0}
+  .sk-box .tc-flag-crop{display:block;width:63px;height:30px;overflow:hidden;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.1);flex-shrink:0}
+  .sk-box .tc-flag-crop img{display:block;width:100%;height:31px;object-fit:cover;object-position:left center}
   .p{background:#FDF0EA}.d{background:#F2F1EE}.i{background:#ECEFFC}.a{background:#FCF2DF}.g{background:#E7F5EC}.k{background:#E8F3FA}.o{background:#FCECEF}
   .sk-n{font-size:15px;font-weight:600;color:#111827;margin-bottom:5px}
   .sk-g{font-size:10.5px;font-weight:600;letter-spacing:.12em;color:#9CA3AF;line-height:1.3}
@@ -111,6 +114,10 @@
   @media(max-width:680px){.cred-grid{grid-template-columns:1fr}}
   .cred-card{display:flex;align-items:center;gap:18px;background:#FFF;border:1px solid #E5E7EB;border-radius:16px;padding:22px;transition:.2s}
   .cred-card:hover{border-color:#111827;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+  .cred-card-tc{flex-direction:column;align-items:flex-start;gap:0}
+  .cred-card-tc .cred-info{width:100%}
+  .tc-badge{display:inline-flex;align-items:center;max-width:100%;margin-bottom:14px;border-radius:8px;transition:background .25s ease,padding .25s ease}
+  .tc-logo{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}
   .cred-logo{flex:0 0 74px;width:74px;height:74px;display:flex;align-items:center;justify-content:center;background:#F9FAFB;border-radius:12px;border:1px solid #F3F4F6}
   .cred-logo img,.cred-logo svg{max-width:58px;max-height:50px;object-fit:contain;border-radius:4px}
   .cred-info{display:flex;flex-direction:column;align-items:flex-start}
@@ -154,6 +161,7 @@
   .other-exp-inner .row:last-child{border-bottom:1px solid #E5E7EB}
 
   /* 5. Compact Projects Hero Grid */
+  .proj-lead{font-size:15.5px;line-height:1.6;color:#6B7280;max-width:560px;margin:-10px 0 22px}
   .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:860px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:580px){.proj-grid{grid-template-columns:1fr}}
@@ -231,8 +239,9 @@
   body.dark .proj-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
   body.dark .proj-foot{border-top-color:#1F2937}
   body.dark .cred-logo,body.dark .contact-ico{background:#1A2234;border-color:#263042;color:#F9FAFB}
+  body.dark .tc-badge{background:#FFFFFF;padding:6px 12px;border-radius:8px}
   body.dark .ubc-frame{background:#FFF;border-color:#374151}
-  body.dark .cred-d,body.dark .ds,body.dark .proj-d,body.dark .contact-lead,body.dark footer{color:#9CA3AF}
+  body.dark .cred-d,body.dark .ds,body.dark .proj-lead,body.dark .proj-d,body.dark .contact-lead,body.dark footer{color:#9CA3AF}
   body.dark .contact-val{color:#D1D5DB}
   body.dark .contact-act{color:#5BA4CF}
   body.dark .other-exp-toggle{color:#9CA3AF}
@@ -325,10 +334,17 @@
           <div class="sk-card"><div class="sk-box p"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fusion/fusion-original.svg" alt="Fusion"></div><div class="sk-n">Fusion</div><div class="sk-g">CAD / CAM</div></div>
           <div class="sk-card"><div class="sk-box o"><img src="https://img.icons8.com/color/96/autocad.png" alt="AutoCAD"></div><div class="sk-n">AutoCAD</div><div class="sk-g">2D DRAFTING</div></div>
           <div class="sk-card"><div class="sk-box a"><img src="https://cdn.simpleicons.org/ansys/FFB71B" alt="ANSYS"></div><div class="sk-n">ANSYS</div><div class="sk-g">FEA &amp; CFD</div></div>
-          <div class="sk-card"><div class="sk-box d"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"></div><div class="sk-n">GitHub</div><div class="sk-g">VERSION CONTROL</div></div>
           <div class="sk-card"><div class="sk-box g"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bambu-lab.svg" alt="Bambu Lab"></div><div class="sk-n">3D Printing</div><div class="sk-g">BAMBU LAB</div></div>
-          <div class="sk-card"><div class="sk-box a"><img src="https://img.icons8.com/color/96/cnc-machine.png" alt="CNC"></div><div class="sk-n">CNC Machining</div><div class="sk-g">FABRICATION</div></div>
-          <div class="sk-card"><div class="sk-box o"><img class="flag" src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div><div class="sk-n">Flight Operations</div><div class="sk-g">PPL &middot; TRANSPORT CANADA</div></div>
+          <div class="sk-card"><div class="sk-box d">
+            <svg class="comp-icon" viewBox="0 0 48 48" fill="none" aria-label="Composite Layups">
+              <path d="M24 8 L42 17 L24 26 L6 17 Z" fill="#1F2937"/>
+              <path d="M30 11 L12 20 M36 14 L18 23 M18 11 L36 20 M12 14 L30 23" stroke="#9CA3AF" stroke-width="1.2" stroke-opacity="0.7"/>
+              <path d="M24 8 L42 17 L24 26 L6 17 Z" stroke="#1F2937" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M6 24 L24 33 L42 24" stroke="#206A94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 31 L24 40 L42 31" stroke="#374151" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div><div class="sk-n">Composite Layups</div><div class="sk-g">WET LAYUP &middot; COMPOSITES</div></div>
+          <div class="sk-card"><div class="sk-box o"><span class="tc-flag-crop"><img src="./photos/transport-canada-logo.webp" alt="Transport Canada"></span></div><div class="sk-n">Flight Operations</div><div class="sk-g">PPL &middot; TRANSPORT CANADA</div></div>
           <div class="sk-card"><div class="sk-box k">
             <svg class="nav-badge" viewBox="0 0 88 88" aria-label="NAV CANADA">
               <rect width="88" height="88" rx="18" fill="#FFFFFF"/>
@@ -366,16 +382,16 @@
           <h2 class="sec-title">Licenses &amp; credentials</h2>
         </div>
         <div class="cred-grid">
-          <div class="cred-card an">
-            <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="Transport Canada"></div>
+          <div class="cred-card cred-card-tc an">
+            <div class="tc-badge"><img class="tc-logo" src="./photos/transport-canada-logo.webp" alt="Transport Canada / Transports Canada"></div>
             <div class="cred-info">
               <div class="cred-t">Private Pilot License (PPL)</div>
               <div class="cred-d">Transport Canada &middot; single-engine land VFR flight operations and navigation.</div>
               <a class="btn" href="https://www.linkedin.com/in/dylan-klatt-499aa4345" target="_blank" rel="noopener">View credential &rarr;</a>
             </div>
           </div>
-          <div class="cred-card an">
-            <div class="cred-logo"><img src="https://flagcdn.com/w160/ca.png" alt="ISED Canada"></div>
+          <div class="cred-card cred-card-tc an">
+            <div class="tc-badge"><img class="tc-logo" src="./photos/transport-canada-logo.webp" alt="Transport Canada / Transports Canada"></div>
             <div class="cred-info">
               <div class="cred-t">Restricted Operator Certificate &ndash; Aeronautical</div>
               <div class="cred-d">ISED Canada &middot; ROC-A aeronautical radiotelephone and ATC communications.</div>
@@ -478,7 +494,8 @@
       <section id="projects">
         <div class="an">
           <div class="eyebrow">04 // Engineering Work</div>
-          <h2 class="sec-title">Projects</h2>
+          <h2 class="sec-title" style="margin-bottom:14px">Projects</h2>
+          <p class="proj-lead">Featured work</p>
         </div>
         <div class="proj-grid">
           <a class="proj-card an" href="wellhead.html">
