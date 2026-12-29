@@ -18,10 +18,18 @@
 
   /* Minimal Top Identity Header */
   .top-bar{border-bottom:1px solid #EBECEF;background:#FAFAFA;transition:background .25s ease,border-color .25s ease}
-  .top-bar-in{max-width:1120px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:inline-flex;align-items:center;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none}
-  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
-  @media(max-width:600px){.top-meta{display:none}}
+  .top-bar-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:#111827;text-decoration:none;white-space:nowrap}
+  .top-right{display:inline-flex;align-items:center;gap:16px}
+  .top-meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF;white-space:nowrap}
+  .resume-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1px solid #D1D5DB;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.2;color:#111827;text-decoration:none;background:#FFF;white-space:nowrap;transition:border-color .2s,background .2s,color .2s,transform .2s}
+  .resume-pill:hover{border-color:#111827;background:#F9FAFB;transform:translateY(-1px)}
+  .resume-pill:focus-visible{outline:2px solid #206A94;outline-offset:2px}
+  @media(max-width:640px){
+    .top-bar-in{padding:14px 18px}
+    .top-meta{display:none}
+    .resume-pill{padding:6px 13px;font-size:12px}
+  }
 
   /* Floating Bottom Pill Dock */
   .float-dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border:1.5px solid #D1D5DB;box-shadow:0 10px 30px rgba(0,0,0,.10);max-width:calc(100vw - 24px);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -122,6 +130,9 @@
   /* Dark Mode Theme */
   body.dark{background:#0B0F17;color:#F3F4F6}
   body.dark .top-bar{background:#0B0F17;border-bottom-color:#1F2937}
+  body.dark .resume-pill{background:#111827;border-color:#374151;color:#F9FAFB}
+  body.dark .resume-pill:hover{border-color:#6B7280;background:#161F30}
+  body.dark .resume-pill:focus-visible{outline-color:#5BA4CF}
   body.dark .brand,body.dark .page-title,body.dark .sec-title,body.dark .bio-card p:last-child,body.dark footer a{color:#F9FAFB}
   body.dark .eyebrow{color:#5BA4CF}
   body.dark .float-dock{background:rgba(17,24,39,0.92);border-color:#374151;box-shadow:0 12px 34px rgba(0,0,0,.45)}
@@ -150,7 +161,10 @@
 <header class="top-bar">
   <div class="top-bar-in">
     <a class="brand" href="index.html">Dylan Klatt</a>
-    <span class="top-meta">About // A Little About Me</span>
+    <div class="top-right">
+      <span class="top-meta">About // A Little About Me</span>
+      <a class="resume-pill" href="./photos/General%20Resume%20-%20Klatt.pdf" target="_blank" rel="noopener noreferrer">Resume<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
   </div>
 </header>
 
