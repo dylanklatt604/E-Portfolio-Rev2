@@ -75,6 +75,7 @@
   .proj-card:hover .proj-media img{transform:scale(1.03)}
 
   .proj-body{padding:22px 24px 22px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:18px}
+  .proj-bottom{display:flex;flex-direction:column;gap:14px}
   .proj-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .proj-year{font-size:11px;font-weight:700;letter-spacing:.08em;color:#206A94;background:#E8F3FA;padding:3px 10px;border-radius:999px}
   .proj-cat{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF}
@@ -82,11 +83,9 @@
   .proj-card:hover .proj-t{color:#206A94}
   .proj-d{font-size:14.5px;color:#4B5563;line-height:1.6;margin:0}
 
-  /* Quick Preview Specs inside each card */
-  .proj-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  @media(max-width:440px){.proj-specs{grid-template-columns:1fr}}
-  .proj-spec{background:#F9FAFB;border:1px solid #EBECEF;border-radius:10px;padding:10px 12px}
-  .proj-spec-k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9CA3AF;margin-bottom:3px}
+  /* Quick Preview Role Row inside each card */
+  .proj-spec{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#F9FAFB;border:1px solid #EBECEF;border-radius:10px;padding:10px 14px}
+  .proj-spec-k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
   .proj-spec-v{font-size:12.5px;font-weight:600;color:#111827;line-height:1.35}
 
   .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #F3F4F6;flex-wrap:wrap}
@@ -122,6 +121,7 @@
   body.dark .proj-media.cad-bg{background:#FFF}
   body.dark .proj-year{background:#16283D;color:#5BA4CF}
   body.dark .proj-spec{background:#161F30;border-color:#263042}
+  body.dark .proj-spec-k{color:#9CA3AF}
   body.dark .proj-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
   body.dark .proj-foot{border-top-color:#1F2937}
   body.dark footer{background:#0B0F17}
@@ -177,23 +177,19 @@
             </div>
             <h2 class="proj-t">Floodproof Wellhead Extension</h2>
             <p class="proj-d">Standard well vents leave drinking water exposed during floods. This low-cost 6.6-inch cap add-on preserves dry airflow while sealing shut automatically as floodwater rises.</p>
-            <div class="proj-specs">
-              <div class="proj-spec">
-                <div class="proj-spec-k">Validation</div>
-                <div class="proj-spec-v">SolidWorks CFD &middot; 0 m/s leak</div>
-              </div>
-              <div class="proj-spec">
-                <div class="proj-spec-k">My Role</div>
-                <div class="proj-spec-v">Team Lead</div>
-              </div>
-            </div>
           </div>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="proj-tag">Onshape</span>
-              <span class="proj-tag">SolidWorks CFD</span>
+          <div class="proj-bottom">
+            <div class="proj-spec">
+              <span class="proj-spec-k">My Role</span>
+              <span class="proj-spec-v">Team Lead</span>
             </div>
-            <span class="proj-cta">Open project &rarr;</span>
+            <div class="proj-foot">
+              <div class="proj-tags">
+                <span class="proj-tag">Onshape</span>
+                <span class="proj-tag">SolidWorks CFD</span>
+              </div>
+              <span class="proj-cta">Open project &rarr;</span>
+            </div>
           </div>
         </div>
       </a>
@@ -210,24 +206,20 @@
             </div>
             <h2 class="proj-t">30-Counter Firetruck Abacus</h2>
             <p class="proj-d">Commercial abacuses lock unused beads across multiple rows. We built a single-row counting tool with snap-fit 3D-printed firetrucks and a laser-cut dovetail base instead.</p>
-            <div class="proj-specs">
-              <div class="proj-spec">
-                <div class="proj-spec-k">Iterations</div>
-                <div class="proj-spec-v">5 Counter &amp; 4 Base Revs</div>
-              </div>
-              <div class="proj-spec">
-                <div class="proj-spec-k">My Role</div>
-                <div class="proj-spec-v">Research &amp; Prototyping Lead</div>
-              </div>
-            </div>
           </div>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="proj-tag">3D Printing</span>
-              <span class="proj-tag">Laser Cutting</span>
-              <span class="proj-tag">CAD</span>
+          <div class="proj-bottom">
+            <div class="proj-spec">
+              <span class="proj-spec-k">My Role</span>
+              <span class="proj-spec-v">Research &amp; Prototyping Lead</span>
             </div>
-            <span class="proj-cta">Open project &rarr;</span>
+            <div class="proj-foot">
+              <div class="proj-tags">
+                <span class="proj-tag">3D Printing</span>
+                <span class="proj-tag">Laser Cutting</span>
+                <span class="proj-tag">CAD</span>
+              </div>
+              <span class="proj-cta">Open project &rarr;</span>
+            </div>
           </div>
         </div>
       </a>
