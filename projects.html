@@ -47,30 +47,22 @@
   .page-head{padding:52px 0 32px;border-bottom:1px solid #EBECEF}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:#206A94;margin-bottom:10px;text-transform:uppercase}
   .page-title{font-family:'Lato',sans-serif;font-size:clamp(34px,5vw,52px);font-weight:700;color:#111827;margin:0 0 14px;letter-spacing:-0.02em;line-height:1.12}
-  .page-sub{font-size:16.5px;line-height:1.65;color:#4B5563;max-width:640px;margin:0 0 28px}
+  .page-sub{font-size:16.5px;line-height:1.65;color:#4B5563;max-width:640px;margin:0 0 18px}
 
-  /* Filter Bar */
+  /* Project Count Meta */
   .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .filter-tabs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .filter-btn{padding:8px 16px;border-radius:999px;border:1px solid #E5E7EB;background:#FFF;color:#4B5563;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-  .filter-btn:hover{border-color:#9CA3AF;color:#111827;background:#F9FAFB}
-  .filter-btn.active{background:#111827;color:#FFF;border-color:#111827}
-  .filter-count{font-size:12.5px;font-weight:600;color:#9CA3AF}
+  .filter-count{font-size:12.5px;font-weight:600;color:#6B7280}
 
   /* Projects Grid (matches index.html + expanded specs) */
   .proj-sec{padding:36px 0 56px}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:960px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  @media(max-width:720px){.proj-grid{grid-template-columns:1fr}}
   .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:border-color .2s,transform .2s,box-shadow .2s}
-  .proj-card[hidden]{display:none}
   .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.07)}
   .proj-media{position:relative;aspect-ratio:16/10;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .proj-media.cad-bg{background:#FFF;padding:14px}
-  .proj-media.paper-bg{background:#FFF}
   .proj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .proj-media.cad-bg img{object-fit:contain;clip-path:inset(10px 0 0 0)}
-  .proj-media.paper-bg img{object-fit:cover;object-position:top center}
   .proj-media.abacus-bg img{object-position:center 46%}
   .proj-card:hover .proj-media img{transform:scale(1.03)}
 
@@ -112,14 +104,11 @@
   body.dark .theme-btn:hover{background:#1F2937;color:#F9FAFB}
   body.dark .page-head,body.dark footer{border-color:#1F2937}
   body.dark .eyebrow,body.dark .proj-card:hover .proj-t{color:#5BA4CF}
-  body.dark .page-sub,body.dark .proj-d,body.dark footer{color:#9CA3AF}
-  body.dark .filter-btn{background:#111827;border-color:#1F2937;color:#9CA3AF}
-  body.dark .filter-btn:hover{border-color:#6B7280;color:#F9FAFB;background:#161F30}
-  body.dark .filter-btn.active{background:#F9FAFB;color:#111827;border-color:#F9FAFB}
+  body.dark .page-sub,body.dark .filter-count,body.dark .proj-d,body.dark footer{color:#9CA3AF}
   body.dark .proj-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
   body.dark .proj-card:hover{border-color:#6B7280;background:#161F30}
   body.dark .proj-media{background:#161F30;border-bottom-color:#1F2937}
-  body.dark .proj-media.cad-bg,body.dark .proj-media.paper-bg{background:#FFF}
+  body.dark .proj-media.cad-bg{background:#FFF}
   body.dark .proj-year{background:#16283D;color:#5BA4CF}
   body.dark .proj-spec{background:#161F30;border-color:#263042}
   body.dark .proj-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
@@ -156,18 +145,13 @@
     <p class="page-sub">Selected work. Each entry opens with a quick summary and expands into a full technical breakdown.</p>
 
     <div class="filter-bar">
-      <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
-        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">Design</button>
-        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="research">Research</button>
-      </div>
-      <span class="filter-count" id="filter-count">Showing 3 of 3 projects</span>
+      <span class="filter-count">Showing 2 of 2 projects</span>
     </div>
   </header>
 
   <section class="proj-sec reveal">
-    <div class="proj-grid" id="proj-grid">
-      <a class="proj-card" href="wellhead.html" data-categories="design">
+    <div class="proj-grid">
+      <a class="proj-card" href="wellhead.html">
         <div class="proj-media cad-bg">
           <img src="./photos/wellhead-full.png" alt="Floodproof Wellhead Extension Onshape assembly">
         </div>
@@ -200,41 +184,7 @@
         </div>
       </a>
 
-      <a class="proj-card" href="germline-governance.html" data-categories="research">
-        <div class="proj-media paper-bg">
-          <img src="./photos/germline-cover.png" alt="First page of Governance of Human Germline Gene Editing research paper">
-        </div>
-        <div class="proj-body">
-          <div>
-            <div class="proj-meta">
-              <span class="proj-year">2026</span>
-              <span class="proj-cat">Research</span>
-            </div>
-            <h2 class="proj-t">Governance of Human Germline Gene Editing</h2>
-            <p class="proj-d">Commercial and consumer pressures risk pushing CRISPR-Cas9 toward premature trials. This paper argues for national sanctions paired with binding global rules and registries.</p>
-            <div class="proj-specs">
-              <div class="proj-spec">
-                <div class="proj-spec-k">Format</div>
-                <div class="proj-spec-v">4-Page Research Paper</div>
-              </div>
-              <div class="proj-spec">
-                <div class="proj-spec-k">Focus</div>
-                <div class="proj-spec-v">Bioethics &amp; Policy</div>
-              </div>
-            </div>
-          </div>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="proj-tag">CRISPR-Cas9</span>
-              <span class="proj-tag">Bioethics</span>
-              <span class="proj-tag">Policy</span>
-            </div>
-            <span class="proj-cta">Open project &rarr;</span>
-          </div>
-        </div>
-      </a>
-
-      <a class="proj-card" href="abacus.html" data-categories="design">
+      <a class="proj-card" href="abacus.html">
         <div class="proj-media abacus-bg">
           <img src="./photos/abacus-hero.png" alt="Custom 30-Counter Firetruck Abacus in classroom use">
         </div>
@@ -279,38 +229,6 @@
   // Safe localStorage helpers
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
-  // Project Filter Tabs
-  (function () {
-    const buttons = document.querySelectorAll(".filter-btn[data-filter]");
-    const cards = document.querySelectorAll("#proj-grid .proj-card");
-    const countEl = document.getElementById("filter-count");
-    const total = cards.length;
-
-    function applyFilter(filter) {
-      let shown = 0;
-      cards.forEach(card => {
-        const cats = (card.dataset.categories || "").split(" ");
-        const match = filter === "all" || cats.includes(filter);
-        card.hidden = !match;
-        if (match) shown++;
-      });
-
-      buttons.forEach(btn => {
-        const active = btn.dataset.filter === filter;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-
-      if (countEl) {
-        countEl.textContent = `Showing ${shown} of ${total} ${total === 1 ? "project" : "projects"}`;
-      }
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
-    });
-  })();
 
   // Dark Mode Toggle
   (function () {

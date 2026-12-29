@@ -162,17 +162,14 @@
 
   /* 5. Compact Projects Hero Grid */
   .proj-lead{font-size:15.5px;line-height:1.6;color:#6B7280;max-width:560px;margin:-10px 0 22px}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:860px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:580px){.proj-grid{grid-template-columns:1fr}}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media(max-width:680px){.proj-grid{grid-template-columns:1fr}}
   .proj-card{display:flex;flex-direction:column;background:#FFF;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(0,0,0,.03);transition:border-color .2s,transform .2s,box-shadow .2s}
   .proj-card:hover{border-color:#111827;transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
   .proj-media{position:relative;aspect-ratio:16/10;background:#F3F4F6;border-bottom:1px solid #E5E7EB;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .proj-media.cad-bg{background:#FFF;padding:12px}
-  .proj-media.paper-bg{background:#FFF}
   .proj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .proj-media.cad-bg img{object-fit:contain;clip-path:inset(10px 0 0 0)}
-  .proj-media.paper-bg img{object-fit:cover;object-position:top center}
   .proj-media.abacus-bg img{object-position:center 46%}
   .proj-card:hover .proj-media img{transform:scale(1.03)}
   .proj-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:12px}
@@ -234,7 +231,7 @@
   body.dark .sk-card,body.dark .cred-card,body.dark .edu,body.dark .pill,body.dark .btn,body.dark .proj-card,body.dark .contact-card{background:#111827;border-color:#1F2937;color:#F3F4F6}
   body.dark .sk-card:hover,body.dark .cred-card:hover,body.dark .btn:hover,body.dark .proj-card:hover,body.dark .contact-card:hover{border-color:#6B7280;background:#161F30}
   body.dark .proj-media{background:#161F30;border-bottom-color:#1F2937}
-  body.dark .proj-media.cad-bg,body.dark .proj-media.paper-bg{background:#FFF}
+  body.dark .proj-media.cad-bg{background:#FFF}
   body.dark .proj-year{background:#16283D;color:#5BA4CF}
   body.dark .proj-tag{background:#1A2234;border-color:#263042;color:#D1D5DB}
   body.dark .proj-foot{border-top-color:#1F2937}
@@ -520,28 +517,6 @@
             </div>
           </a>
 
-          <a class="proj-card an" href="germline-governance.html">
-            <div class="proj-media paper-bg">
-              <img src="./photos/germline-cover.png" alt="First page of Governance of Human Germline Gene Editing research paper">
-            </div>
-            <div class="proj-body">
-              <div>
-                <div class="proj-meta">
-                  <span class="proj-year">2026</span>
-                </div>
-                <h3 class="proj-t">Governance of Human Germline Gene Editing</h3>
-                <p class="proj-d">Policy paper examining commercial pressures on CRISPR-Cas9 gene editing and proposing dual-track governance.</p>
-              </div>
-              <div class="proj-foot">
-                <div class="proj-tags">
-                  <span class="proj-tag">Bioethics</span>
-                  <span class="proj-tag">Policy</span>
-                </div>
-                <span class="proj-cta">View &rarr;</span>
-              </div>
-            </div>
-          </a>
-
           <a class="proj-card an" href="abacus.html">
             <div class="proj-media abacus-bg">
               <img src="./photos/abacus-hero.png" alt="Custom 30-Counter Firetruck Abacus in classroom use">
@@ -570,7 +545,7 @@
       <section id="contact">
         <div class="eyebrow">05 // Connect</div>
         <h2 class="sec-title" style="margin-bottom:14px">Get in touch</h2>
-        <p class="contact-lead">Always happy to talk engineering, aerospace, or whatever you&rsquo;re working on.</p>
+        <p class="contact-lead">Like what you see, or just want to chat? Feel free to hit me up.</p>
         <div class="contact-grid">
           <button class="contact-card" id="copy-email-card" type="button" aria-label="Copy email address dylanklatt604@gmail.com">
             <div class="contact-ico">
